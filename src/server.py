@@ -4,7 +4,6 @@ from .auth.router import router as auth_router
 from .users.router import router as user_router
 from .todo_tasks.router import router as todo_task_router
 from .cmd.init_superuser import init_superuser
-from .settings import settings
 from .middlewares import AccessLoggerHTTPMiddleware
 from contextlib import asynccontextmanager
 
@@ -42,4 +41,4 @@ app.include_router(todo_task_router)
 
 @app.get("/health-check")
 async def health_check():
-    return {"status": "UP", "settings": settings.model_dump()}
+    return {"status": "UP"}
