@@ -81,7 +81,9 @@ class AccessLoggerHTTPMiddleware(BaseHTTPMiddleware):
     async def get_response_body(self, response: Response) -> Any:
         try:
             body = b"".join([chunk async for chunk in response.body_iterator])
-            response.body_iterator = iter([body])  # Restaurar el iterator
+            async def async_iter():
+                yield body
+            response.body_iterator = async_iter()
             return json.loads(body.decode()) if body else None
         except:
             return None
