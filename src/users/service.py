@@ -42,7 +42,7 @@ def get_base_query(db: Session, filters: UserFilterSchema | None = None):
 def get_total_count(query) -> int:
     return query.count()
 
-async def get_users(db: Session, pagination: LimitOffsetPaginationSchema | None = None, filters: UserFilterSchema | None = None) -> list[User]:
+def get_users(db: Session, pagination: LimitOffsetPaginationSchema | None = None, filters: UserFilterSchema | None = None) -> list[User]:
     query = db.query(User)
     if filters:
         query = apply_filters(query, filters)
