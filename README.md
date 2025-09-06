@@ -182,11 +182,13 @@ docker-compose down -v
 │   ├── users/          # Módulo de usuarios
 │   ├── todo_tasks/     # Módulo de tareas todo
 │   ├── cmd/            # Comandos y scripts
+│   ├── middlewares/    # Middlewares del proyecto
 │   ├── database.py     # Configuración de BD
 │   ├── settings.py     # Configuración de la app
+│   ├── pagination.py   # Configuración para paginacion
 │   └── server.py       # Aplicación principal
+│   └── test_server.py  # Test de la aplicación
 ├── alembic/            # Migraciones de BD
-├── tests/              # Tests
 ├── docker-compose.yml  # Orquestación de contenedores
 ├── Dockerfile          # Imagen de la aplicación
 ├── requirements.txt    # Dependencias de Python
