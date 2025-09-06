@@ -22,5 +22,7 @@ class Settings(BaseSettings):
     admin_email: str = "admin@admin.com"
     admin_password: str = "admin"
     
+    access_log_path: str = "access.log"
+    
 
 settings = Settings()
