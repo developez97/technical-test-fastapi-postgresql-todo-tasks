@@ -2,7 +2,7 @@ from fastapi import Request, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from passlib.context import CryptContext
 import jwt
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 from .schemas import TokenClaimsSchema
 from ..settings import settings
@@ -18,9 +18,9 @@ def get_password_hash(password):
 def create_access_token(data: TokenClaimsSchema, expires_delta: Optional[timedelta] = None):
     to_encode = data.model_dump()
     if expires_delta:
-        expire = datetime.utcnow() + expires_delta
+        expire = datetime.now(timezone.utc) + expires_delta
     else:
-        expire = datetime.utcnow() + timedelta(minutes=settings.jwt_expire_mins)
+        expire = datetime.now(timezone.utc) + timedelta(minutes=settings.jwt_expire_mins)
     to_encode.update({"exp": expire, "user_id": str(data.user_id), "is_superuser": data.is_superuser})
     encoded_jwt = jwt.encode(to_encode, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
     return encoded_jwt
